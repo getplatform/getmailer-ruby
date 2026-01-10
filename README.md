@@ -182,13 +182,27 @@ stats = client.audiences.engagement_stats(audience['id'])
 
 ## Webhooks
 
+### Available Event Types
+
+```ruby
+# Use the constant for local validation
+Getmailer::Resources::Webhooks::EVENTS
+# => ['SENT', 'DELIVERED', 'OPENED', 'CLICKED', 'BOUNCED', 'COMPLAINED', 'FAILED']
+
+# Or fetch from API (source of truth)
+event_types = client.webhooks.event_types
+puts event_types['email']       # Email events
+puts event_types['automation']  # Automation events
+puts event_types['all']         # All events
+```
+
 ### Managing Webhooks
 
 ```ruby
 # Create webhook
 webhook = client.webhooks.create(
   url: 'https://yourapp.com/webhooks/getmailer',
-  events: ['email.delivered', 'email.bounced', 'email.complained']
+  events: ['DELIVERED', 'BOUNCED', 'COMPLAINED']
 )
 
 puts webhook['signingSecret']  # Store this securely!
@@ -221,9 +235,9 @@ class WebhooksController < ApplicationController
       )
 
       case event['type']
-      when 'email.delivered'
+      when 'DELIVERED'
         handle_delivered(event['data'])
-      when 'email.bounced'
+      when 'BOUNCED'
         handle_bounce(event['data'])
       end
 

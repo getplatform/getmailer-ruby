@@ -8,13 +8,13 @@ Gem::Specification.new do |spec|
 
   spec.summary       = "Ruby SDK for GetMailer ESP"
   spec.description   = "Official Ruby client library for the GetMailer email service platform"
-  spec.homepage      = "https://github.com/getmailer/getmailer-ruby"
+  spec.homepage      = "https://github.com/getplatform/getmailer-ruby"
   spec.license       = "MIT"
   spec.required_ruby_version = ">= 2.7.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "https://github.com/getmailer/getmailer-ruby"
-  spec.metadata["changelog_uri"] = "https://github.com/getmailer/getmailer-ruby/blob/main/CHANGELOG.md"
+  spec.metadata["source_code_uri"] = "https://github.com/getplatform/getmailer-ruby"
+  spec.metadata["changelog_uri"] = "https://github.com/getplatform/getmailer-ruby/blob/main/CHANGELOG.md"
 
   spec.files = Dir["lib/**/*", "LICENSE", "README.md"]
   spec.require_paths = ["lib"]

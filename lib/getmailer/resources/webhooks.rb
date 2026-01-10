@@ -114,18 +114,49 @@ module Getmailer
         JSON.parse(payload)
       end
 
-      # Available webhook event types
-      EVENTS = %w[
-        email.sent
-        email.delivered
-        email.bounced
-        email.complained
-        email.opened
-        email.clicked
-        email.unsubscribed
-        domain.verified
-        domain.failed
+      # Auto-generated from @getmailer/constants - DO NOT EDIT MANUALLY
+      EMAIL_EVENTS = %w[
+        SENT
+        DELIVERED
+        OPENED
+        CLICKED
+        BOUNCED
+        COMPLAINED
+        FAILED
       ].freeze
+
+      AUTOMATION_EVENTS = %w[
+        sequence.enrolled
+        sequence.completed
+        sequence.exited
+        sequence.step.sent
+        sequence.step.skipped
+        sequence.paused
+        sequence.resumed
+        trigger.fired
+      ].freeze
+
+      # Combined list of all webhook events
+      EVENTS = (EMAIL_EVENTS + AUTOMATION_EVENTS).freeze
+
+      EMAIL_STATUSES = %w[
+        QUEUED
+        PENDING
+        SENT
+        DELIVERED
+        OPENED
+        CLICKED
+        BOUNCED
+        COMPLAINED
+        FAILED
+      ].freeze
+
+      # Get available webhook event types from the API
+      #
+      # @return [Hash] Event types with :email, :automation, and :all keys
+      def event_types
+        @client.get("/api/webhook-events")
+      end
 
       private
 
